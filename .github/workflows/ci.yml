@@ -23,8 +23,8 @@ jobs:
 
       - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
 
-      - run: make vet
+      - run: task vet
 
-      - run: make test
+      - run: task test
 
-      - run: make build
+      - run: task build
