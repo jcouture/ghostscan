@@ -22,12 +22,35 @@ package report
 
 import (
 	"bytes"
+	"math"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/jcouture/ghostscan/internal/finding"
 )
+
+func TestFormatBytesUnitBoundaries(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		size int64
+		want string
+	}{
+		{0, "0 B"},
+		{999, "999 B"},
+		{1000, "1.0 KB"},
+		{1_000_000, "1.0 MB"},
+		{1_000_000_000, "1.0 GB"},
+		{1_000_000_000_000, "1.0 TB"},
+		{math.MaxInt64, "9223372.0 TB"},
+	}
+	for _, tt := range tests {
+		if got := formatBytes(tt.size); got != tt.want {
+			t.Errorf("formatBytes(%d) = %q, want %q", tt.size, got, tt.want)
+		}
+	}
+}
 
 func TestWriteHeader(t *testing.T) {
 	t.Parallel()

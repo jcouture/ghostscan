@@ -111,7 +111,7 @@ tasks:
     desc: Check GitHub Actions for updates
     status:
       - test ! -d .github/workflows
-    cmds: [actup .github/workflows --check]
+    cmds: [actup --check]
 
   tidy:
     desc: Reconcile go.mod and go.sum (no upgrades)
@@ -131,7 +131,7 @@ tasks:
     desc: Update GitHub Actions references using actup
     status:
       - test ! -d .github/workflows
-    cmds: [actup .github/workflows]
+    cmds: [actup]
 
   update-deps:
     desc: Update Go and GitHub Actions dependencies
