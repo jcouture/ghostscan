@@ -450,14 +450,17 @@ func formatBytes(size int64) string {
 	if size < 1000 {
 		return fmt.Sprintf("%d B", size)
 	}
-	units := []string{"KB", "MB", "GB", "TB"}
+	units := [...]string{"KB", "MB", "GB", "TB"}
 	value := float64(size)
-	unitIndex := -1
-	for value >= 1000 && unitIndex < len(units)-1 {
+	unit := units[0]
+	for _, nextUnit := range units {
 		value /= 1000
-		unitIndex++
+		unit = nextUnit
+		if value < 1000 {
+			break
+		}
 	}
-	return fmt.Sprintf("%.1f %s", value, units[unitIndex])
+	return fmt.Sprintf("%.1f %s", value, unit)
 }
 
 func formatDuration(duration time.Duration) string {
