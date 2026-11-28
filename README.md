@@ -82,7 +82,7 @@ go install github.com/jcouture/ghostscan@latest
 ghostscan --version
 ```
 
-> **Requirements:** [mise](https://mise.jdx.dev/) installs the pinned Go and Task versions for source builds. Go `1.26.10` is specified in `go.mod` and `mise.toml`. Pre-built release archives are produced for Linux, macOS, and Windows. Tagged releases also update the `jcouture/homebrew-tap` Homebrew cask and publish multi-arch `linux/amd64` and `linux/arm64` images to `ghcr.io/jcouture/ghostscan` (both versioned and `latest` tags).
+> **Requirements:** [mise](https://mise.jdx.dev/) installs the pinned Go and Task versions for source builds. Go `1.26.11` is specified in `go.mod` and `mise.toml`. Pre-built release archives are produced for Linux, macOS, and Windows. Tagged releases also update the `jcouture/homebrew-tap` Homebrew cask and publish multi-arch `linux/amd64` and `linux/arm64` images to `ghcr.io/jcouture/ghostscan` (both versioned and `latest` tags).
 
 You should see `ghostscan dev (commit none)` from a plain source build, or a real tag and commit in a release build.
 
